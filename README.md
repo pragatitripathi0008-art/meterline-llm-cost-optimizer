@@ -1,33 +1,45 @@
-
-METERLINE - LLM COST OPTIMIZER
+METERLINE – LLM COST OPTIMIZER
 
 PROJECT OVERVIEW
 
-Meterline is a web-based application designed to analyze, compare, and optimize the estimated costs of different Large Language Models (LLMs).
+Meterline is a web-based LLM Cost Optimizer designed to analyze, compare, and optimize estimated Large Language Model API costs.
 
-The application helps users understand AI workload costs and compare different AI models based on their requirements.
+It helps developers, startups, and businesses understand AI workload costs and explore potential cost-saving opportunities.
+
+LIVE APPLICATION
+
+https://meterline-llm-cost-optimizer.onrender.com/
+
+GITHUB REPOSITORY
+
+https://github.com/pragatitripathi0008-art/meterline-llm-cost-optimizer
 
 PROJECT FEATURES
 
-Multiple workload management
+1. Multiple workload management
+2. AI model cost comparison
+3. Estimated monthly cost analysis
+4. Workload input validation
+5. Cache and batch optimization estimates
+6. Workload history tracking
+7. PDF report generation
+8. Shareable public reports
+9. SQLite database integration
+10. Responsive user interface
+11. Backend API integration
 
-AI model cost comparison
+SUPPORTED AI PROVIDERS
 
-Estimated cost analysis
+1. OpenAI
+2. Anthropic
+3. Google
+4. Mistral
+5. DeepSeek
+6. Groq
 
-Workload validation
+PRICING DISCLAIMER
 
-Cache and batch optimization estimates
-
-Workload history tracking
-
-PDF report generation
-
-Shareable public reports
-
-SQLite database integration
-
-Responsive user interface
+Model prices are configured sample rates and are not live-verified provider prices. Actual API costs may vary.
 
 TECHNOLOGIES USED
 
@@ -39,21 +51,7 @@ Database: SQLite
 
 Libraries: jsPDF, dotenv, cors
 
-SUPPORTED AI PROVIDERS
-
-OpenAI
-
-Anthropic
-
-Google
-
-Mistral
-
-DeepSeek
-
-Groq
-
-Note: Model prices are configured sample rates and are not live verified provider prices.
+Runtime: Node.js 24
 
 PROJECT STRUCTURE
 
@@ -67,8 +65,6 @@ server.js
 
 database.js
 
-workloads.db
-
 report.html
 
 README.md
@@ -77,19 +73,27 @@ package.json
 
 package-lock.json
 
+.gitignore
+
 INSTALLATION AND SETUP
 
-Step 1: Open the project folder.
+Step 1: Clone the repository.
 
-Step 2: Install dependencies.
+git clone https://github.com/pragatitripathi0008-art/meterline-llm-cost-optimizer.git
+
+Step 2: Open the project directory.
+
+cd meterline-llm-cost-optimizer
+
+Step 3: Install dependencies.
 
 npm install
 
-Step 3: Start the server.
+Step 4: Start the application.
 
-node server.js
+npm start
 
-Step 4: Open the application in your browser.
+Step 5: Open the application in your browser.
 
 http://localhost:3000
 
@@ -103,33 +107,67 @@ POST /api/validate-workload - Validate workload
 
 POST /api/workloads - Save workload
 
-GET /api/workloads - Get workload history
+GET /api/workloads - Retrieve workload history
 
 POST /api/leads - Save lead information
 
 POST /api/reports - Create shareable report
 
-GET /api/reports/:publicId - View shared report
+GET /api/reports/:publicId - Retrieve shared report
 
 DATABASE
 
-Meterline uses SQLite to store workload information, lead information, and shared report data.
+Meterline uses SQLite to store workload information, lead information, and shareable report data.
+
+The database is managed through the Node.js backend.
+
+DEPLOYMENT
+
+Platform: Render
+
+Live URL: https://meterline-llm-cost-optimizer.onrender.com/
+
+Build Command: npm install
+
+Start Command: npm start
+
+KEY TECHNICAL DECISIONS
+
+1. Vanilla JavaScript was selected to keep the frontend lightweight.
+2. Node.js and Express.js were used for backend API development.
+3. SQLite was selected for lightweight database storage.
+4. Cost calculations use configured pricing data and deterministic logic.
+5. PDF reports make analysis results easier to share.
+
+KNOWN LIMITATIONS
+
+1. Provider prices are configured sample rates.
+2. Live provider pricing synchronization is not implemented.
+3. Optimization estimates depend on configured assumptions.
+4. AI-powered natural-language workload intake is not implemented.
 
 FUTURE ENHANCEMENTS
 
-Live AI provider pricing integration
+1. Live AI provider pricing integration
+2. Advanced optimization recommendations
+3. Additional AI model support
+4. User authentication
+5. Detailed analytics dashboard
+6. Automated pricing updates
 
-Advanced cost optimization recommendations
+SCREENSHOTS
 
-More AI model support
+Add three actual application screenshots covering the dashboard, analysis results, and generated report.
 
-User authentication
+DEMO VIDEO
 
-Detailed analytics dashboard
+Add the actual project demonstration video link here.
 
 AUTHOR
 
-Developed by Pragati Tripathi , an AI-focused software development project.
+Pragati Tripathi
+
+Developed as an AI-focused software development project.
 
 LICENSE
 
