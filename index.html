@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meterline LLM Cost Optimizer">
+  <title>Meterline - LLM Cost Optimizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home">Meterline</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#optimizer">Optimizer</a>
+      <a href="#results">Results</a>
+      <a href="#history">History</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <p class="eyebrow">SMART AI COST MANAGEMENT</p>
+    <h1>Optimize Your LLM Costs</h1>
+    <p>Analyze workloads, compare AI model costs and discover potential savings.</p>
+    <a href="#optimizer" class="primary-btn">Start Optimizing</a>
+  </section>
+
+  <main>
+    <section class="optimizer section" id="optimizer">
+      <div class="section-heading">
+        <p class="eyebrow">COST OPTIMIZATION</p>
+        <h2>Analyze Your Workloads</h2>
+        <p>Add one or more workloads and compare model costs.</p>
+      </div>
+
+      <form id="workloadForm">
+        <div id="workloadList">
+          <div class="workload-card" data-workload>
+            <div class="workload-card-heading">
+              <h3>Workload 1</h3>
+              <span class="workload-number">01</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Workload Name</label>
+                <input data-field="workloadName" type="text" maxlength="100" placeholder="Example: Customer Support" required>
+              </div>
+
+              <div class="form-group">
+                <label>AI Provider</label>
+                <select data-field="provider" required>
+                  <option value="">Select Provider</option>
+                  <option>OpenAI</option>
+                  <option>Anthropic</option>
+                  <option>Google</option>
+                  <option>Mistral</option>
+                  <option>DeepSeek</option>
+                  <option>Groq</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Monthly Requests</label>
+                <input data-field="requests" type="number" min="1" step="1" placeholder="10000" required>
+              </div>
+
+              <div class="form-group">
+                <label>Input Tokens Per Request</label>
+                <input data-field="inputTokens" type="number" min="1" step="1" placeholder="500" required>
+              </div>
+
+              <div class="form-group">
+                <label>Output Tokens Per Request</label>
+                <input data-field="outputTokens" type="number" min="1" step="1" placeholder="500" required>
+              </div>
+
+              <div class="form-group">
+                <label>Task Type</label>
+                <select data-field="taskType" required>
+                  <option value="">Select Task</option>
+                  <option value="chat">Chat</option>
+                  <option value="coding">Coding</option>
+                  <option value="summarization">Summarization</option>
+                  <option value="classification">Classification</option>
+                  <option value="extraction">Extraction</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Required Quality</label>
+                <select data-field="quality" required>
+                  <option value="">Select Quality</option>
+                  <option value="high">High</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="basic">Basic</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Cache Share (%)</label>
+                <input data-field="cacheShare" type="number" min="0" max="100" step="any" value="20" required>
+              </div>
+
+              <div class="form-group">
+                <label>Batch Share (%)</label>
+                <input data-field="batchShare" type="number" min="0" max="100" step="any" value="10" required>
+              </div>
+            </div>
+
+            <button type="button" class="remove-workload secondary-btn" hidden>Remove Workload</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="addWorkload" class="secondary-btn">+ Add Another Workload</button>
+          <button type="submit" id="analyzeButton" class="primary-btn">Analyze & Optimize</button>
+        </div>
+      </form>
+      <p id="statusMessage" class="status-message" role="status"></p>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="section-heading">
+        <p class="eyebrow">ANALYSIS RESULTS</p>
+        <h2>Your Cost Analysis</h2>
+        <p>Compare estimated monthly costs and savings.</p>
+      </div>
+
+      <div id="result" class="results-container">
+        <p class="empty-state">Submit your workload details to see your cost analysis.</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="downloadPDF" class="primary-btn">Download Cost Report PDF</button>
+        <button type="button" id="shareReport" class="secondary-btn">Create Shareable Report</button>
+      </div>
+      <p id="shareMessage" class="status-message"></p>
+    </section>
+
+    <section class="section history" id="history">
+      <div class="section-heading">
+        <p class="eyebrow">SAVED DATA</p>
+        <h2>Workload History</h2>
+        <p>View your previously analyzed workloads.</p>
+      </div>
+      <div id="historyContainer">
+        <p class="empty-state">Loading workload history...</p>
+      </div>
+      <button type="button" id="refreshHistory" class="secondary-btn">Refresh History</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Meterline. LLM Cost Optimizer.</p>
+    <p>Smart analysis for better AI cost management.</p>
+    <p class="disclaimer">Cost estimates use configured sample rates and may differ from actual provider prices.</p>
+  </footer>
+
+  <script src="/node_modules/jspdf/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

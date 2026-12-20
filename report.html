@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meterline - Shared Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #202536;
+      margin: 0;
+      padding: 30px 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 24px #00000012;
+    }
+    h1 { color: #243b80; }
+    .status { color: #596579; }
+    .report {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+      background: #f7f8fc;
+      padding: 18px;
+      border-radius: 10px;
+    }
+    .error { color: #b42318; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Meterline</h1>
+    <h2>Shared LLM Cost Report</h2>
+    <p id="status" class="status">Loading report...</p>
+    <div id="report" class="report" hidden></div>
+  </main>
+
+  <script>
+    async function loadReport() {
+      const status = document.getElementById("status");
+      const reportBox = document.getElementById("report");
+      const publicId = new URLSearchParams(location.search).get("id");
+
+      if (!publicId) {
+        status.textContent = "Report ID is missing.";
+        status.className = "error";
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `/api/reports/${encodeURIComponent(publicId)}`
+        );
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.report) {
+          throw new Error(data.message || "Report not found.");
+        }
+
+        // Render only the fields currently supported by the backend.
+        const report = data.report;
+        const lines = [
+          `Workload: ${report.workloadName || "Not provided"}`,
+          `Provider: ${report.provider || "Not provided"}`,
+          `Task type: ${report.taskType || "Not provided"}`,
+          `Quality: ${report.quality || "Not provided"}`
+        ];
+
+        reportBox.textContent = lines.join("\n");
+        reportBox.hidden = false;
+        status.textContent = "Report loaded successfully.";
+      } catch (error) {
+        status.textContent = error.message;
+        status.className = "error";
+      }
+    }
+
+    loadReport();
+  </script>
+</body>
+</html>
