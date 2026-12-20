@@ -129,7 +129,7 @@ Detailed analytics dashboard
 
 AUTHOR
 
-Developed as an AI-focused software development project.
+Developed by Pragati Tripathi , an AI-focused software development project.
 
 LICENSE
 
