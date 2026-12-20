@@ -155,14 +155,6 @@ FUTURE ENHANCEMENTS
 5. Detailed analytics dashboard
 6. Automated pricing updates
 
-SCREENSHOTS
-
-Add three actual application screenshots covering the dashboard, analysis results, and generated report.
-
-DEMO VIDEO
-
-Add the actual project demonstration video link here.
-
 AUTHOR
 
 Pragati Tripathi
